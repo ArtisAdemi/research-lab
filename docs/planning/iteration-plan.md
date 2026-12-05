@@ -1,102 +1,127 @@
-# Research Lab — MVP Iteration Plan
+# Research Lab — MVP Iteration Plan (weekly, rolling wave)
 
-> Status: **Initial plan** · Created: 2026-12-05
-> Board: [GitHub Project “research-lab”](https://github.com/users/ArtisAdemi/projects/10) (Iteration, Estimate, Size, Priority, Start date and Target date fields)
+> Status: **Active plan** · Created: 2026-12-05 · Replaces the earlier 2-week plan
+> Board: [GitHub Project “research-lab”](https://github.com/users/ArtisAdemi/projects/10) · fields: **Iteration** (weekly), **Track**, **Estimate**, Size, Priority, Start date, Target date
 > Related: [MVP epics](mvp-epics.md) · [MVP roadmap](mvp-roadmap.md)
 
 ## Assumptions
 
 | Item | Value |
 |---|---|
-| Iteration length | 2 weeks, Monday to Sunday, starting **7 Dec 2026** |
-| Capacity | 2 developers × about 4 h/week × 2 weeks = **16 h per iteration** (assumed per developer; halve everything if it's 4 h combined) |
-| Planned load | **≤ 12 h per iteration (75%)**. The remaining 25% covers reviews, ADRs, learning detours, bugs and retros. A single large story may take up to 14 h on its own (marked "full iteration"). |
-| Unit of planning | User-story sub-issues. Epics have no iteration. Their Start and Target dates span their stories. |
-| Estimates | Rough total hours for both developers together, including learning, hand-written tests and review. **Recalibrate after iteration 3** using actual velocity. |
-| Order | Recommended execution order from the roadmap, with dependencies respected. MVP-11 (P1) is scheduled late. Dev 1 and Dev 2 split each story along its backend and frontend parts. |
+| Iteration length | **1 week**, Monday to Sunday, starting **7 Dec 2026** |
+| Capacity | **4 h per developer per week** |
+| Planned load | **≤ 3 h per developer per week (75%)**. The rest covers reviews, ADRs, learning detours and bugs. |
+| Tracks | **Backend** = Developer 1 (Python backend & AI) · **Frontend** = Developer 2 (React/Next.js) · **Shared** = both together (the estimate is the combined time, split equally) |
+| Every week | Both developers have planned work. Where frontend depends on backend in the same week, agree on the contract first and build against fixtures. |
+| Planning style | **Rolling wave.** Only MVP-00 and MVP-01 are broken into week-sized work items now. Later stories have a forecast date range and are broken down when their epic is designed. |
 
 ## Summary
 
-- **35 iterations**, about **395 planned hours**, from 7 Dec 2026 to 9 Apr 2028 (roughly 16 months).
-- That's realistic for about 4 h/week each, learning-first, everything written by hand. To finish sooner, use the scope reductions in the [roadmap](mvp-roadmap.md#6-scope-reductions-if-the-mvp-becomes-too-large) rather than overfilling iterations.
-- A few **light iterations** (5–6 h) are deliberate. They follow a dependency boundary and hold a decision checkpoint or buffer.
-- Dates are a forecast, not a deadline. The holiday period (iterations 1–2) may well be slower. Shift the iteration dates in the Project settings if needed.
+- **Detailed horizon:** weeks 1–13 (7 Dec 2026 – 7 Mar 2027), with 37 work items covering MVP-00 and MVP-01 (M0 is reached at the end of week 7).
+- **Forecast MVP completion:** around week 71 (16 Apr 2028). This assumes 6 planned hours per week in total, with a one-week buffer at each decision checkpoint.
+- **Light weeks:** week 1 (setup decisions) and week 13 (end of the epic) are deliberately below 3 h.
+- **Re-plan after week 4** using actual hours. If velocity is off by more than ~25%, re-forecast. Don't squeeze more work into a week.
 
-## Iterations
+## Detailed weeks (MVP-00 and MVP-01)
 
-| Iteration | Dates | Stories | Load | Notes |
+| Week | Dates | Developer 1 (Backend) | Developer 2 (Frontend) | Shared (both) | Load D1 / D2 |
+|---|---|---|---|---|---|
+| 1 | 7 Dec 2026 – 13 Dec 2026 | — | — | #89 Agree repository layout, conventions and API contract approach (3 h)<br>#90 ADR template and index, PR template, review checklist (2 h) | 2.5 h / 2.5 h |
+| 2 | 14 Dec 2026 – 20 Dec 2026 | #91 FastAPI app skeleton, settings and health endpoint (3 h) | #92 Next.js App Router skeleton with strict TypeScript, lint/format and unit test runner (3 h) | — | 3 h / 3 h |
+| 3 | 21 Dec 2026 – 27 Dec 2026 | #93 Local PostgreSQL with pgvector, migrations and database health check (3 h) | #94 Server-rendered status page using the typed API client (3 h) | — | 3 h / 3 h |
+| 4 | 28 Dec 2026 – 3 Jan 2027 | #95 CI for lint, types, unit and integration tests against PostgreSQL, plus secret scanning (3 h) | #96 CI for lint, types, unit tests and an E2E smoke test (3 h) | — | 3 h / 3 h |
+| 5 | 4 Jan 2027 – 10 Jan 2027 | #98 Structured logging with request IDs (1.5 h) | #99 Design system foundations I: tokens, typography, button, input (1.5 h) | #97 Azure hosting topology and provisioning ADR, resource plan within $50/month, budget alert (3 h) | 3 h / 3 h |
+| 6 | 11 Jan 2027 – 17 Jan 2027 | #100 Azure PostgreSQL with pgvector, API and worker hosting, secrets outside the repo (3 h) | #101 Frontend hosting and deployment pipeline on Azure (3 h) | — | 3 h / 3 h |
+| 7 | 18 Jan 2027 – 24 Jan 2027 | #102 API deployment pipeline that runs migrations, gated by CI (3 h) | #103 Verify the status page on Azure over HTTPS and the README setup end to end (1.5 h)<br>#104 Design system foundations II: form field with validation, dialog, toast, empty state (1.5 h) | — | 3 h / 3 h |
+| 8 | 25 Jan 2027 – 31 Jan 2027 | #106 User model and password hashing (1.5 h) | #107 Sign-up and sign-in pages (UI) (1.5 h) | #105 Auth topology ADR (sessions vs tokens, browser-to-API vs BFF, cookies on Azure) and API error format (3 h) | 3 h / 3 h |
+| 9 | 1 Feb 2027 – 7 Feb 2027 | #108 Sign-up, sign-in and sign-out endpoints (1.5 h)<br>#109 Session handling and authentication dependency (1.5 h) | #110 Sign-up/sign-in form validation and API integration (1.5 h)<br>#111 Session handling across server and client components (1.5 h) | — | 3 h / 3 h |
+| 10 | 8 Feb 2027 – 14 Feb 2027 | #112 Auth integration tests (expiry, unauthenticated access, no plaintext passwords) (1.5 h)<br>#113 Email allowlist for sign-up (1.5 h) | #114 Protected routes, redirect to sign-in and back, session expiry (1.5 h)<br>#115 Refused sign-up and throttled sign-in states (1.5 h) | — | 3 h / 3 h |
+| 11 | 15 Feb 2027 – 21 Feb 2027 | #116 Rate limiting on authentication endpoints (1.5 h)<br>#117 Knowledge base model, create and list endpoints (owner-scoped) (1.5 h) | #118 Knowledge base list with empty state (1.5 h)<br>#119 Create knowledge base flow with validation (1.5 h) | — | 3 h / 3 h |
+| 12 | 22 Feb 2027 – 28 Feb 2027 | #120 Knowledge base detail endpoint and name validation (1.5 h)<br>#121 Rename, describe and delete knowledge bases (cascade) (1.5 h) | #122 Rename and delete flows with confirmation (1.5 h)<br>#123 Not-found handling for inaccessible knowledge bases (1.5 h) | — | 3 h / 3 h |
+| 13 | 1 Mar 2027 – 7 Mar 2027 | #124 Ownership isolation test template and tests for every knowledge base endpoint (2 h) | #125 E2E test that users can't see each other's knowledge bases (1.5 h) | — | 2 h / 1.5 h |
+
+Shared items count half their estimate against each developer.
+
+## Forecast for later stories (not yet broken down)
+
+These stories have **no Iteration** yet. Their Start and Target dates on the board are a forecast. Break each epic's stories into week-sized Backend/Frontend/Shared work items (≤ 3 h per developer per week) when the epic is picked up, then assign weeks.
+
+| Story | Epic | Estimate | Forecast weeks | Forecast dates |
 |---|---|---|---|---|
-| 1 | 7 Dec 2026 – 20 Dec 2026 | #41 MVP-00 · Local full stack from README (10 h) | 10 h | Walking skeleton locally. Agree on repo layout and the contract approach. |
-| 2 | 21 Dec 2026 – 3 Jan 2027 | #43 MVP-00 · ADR process and templates (3 h)<br>#42 MVP-00 · CI feedback on every PR (8 h) | 11 h | ADR process and CI. |
-| 3 | 4 Jan 2027 – 17 Jan 2027 | #44 MVP-00 · Continuous delivery to Azure (12 h) | 12 h | Azure environment and continuous delivery. **M0 reached.** |
-| 4 | 18 Jan 2027 – 31 Jan 2027 | #45 MVP-01 · Sign-up and sign-in (12 h) | 12 h | Auth. Decide the auth topology ADR first. |
-| 5 | 1 Feb 2027 – 14 Feb 2027 | #47 MVP-01 · Create knowledge base (+ design system basics) (10 h) | 10 h | Knowledge bases and first design-system components. |
-| 6 | 15 Feb 2027 – 28 Feb 2027 | #46 MVP-01 · Email allowlist and auth rate limiting (4 h)<br>#48 MVP-01 · Rename/delete knowledge base (4 h)<br>#49 MVP-01 · Ownership isolation (4 h) | 12 h | Allowlist, rate limiting, KB lifecycle, isolation tests. |
-| 7 | 1 Mar 2027 – 14 Mar 2027 | #50 MVP-02 · Multi-file upload with progress (12 h) | 12 h | Uploads and storage. |
-| 8 | 15 Mar 2027 – 28 Mar 2027 | #51 MVP-02 · Background processing and statuses (14 h) | 14 h | Job queue, worker, crash recovery. Full iteration, no buffer. |
-| 9 | 29 Mar 2027 – 11 Apr 2027 | #52 MVP-02 · Extracted text viewer (PDF/DOCX locations) (12 h) | 12 h | PDF/DOCX extraction and the location model. |
-| 10 | 12 Apr 2027 – 25 Apr 2027 | #53 MVP-02 · Retry/delete failed documents (5 h) | 5 h | Light iteration: buffer. Also start writing the MVP-04 fact specification. **M1 reached.** |
-| 11 | 26 Apr 2027 – 9 May 2027 | #54 MVP-03 · Chunking, embeddings and KB search (14 h) | 14 h | Chunking, embeddings, search. Fixes the source span contract. |
-| 12 | 10 May 2027 – 23 May 2027 | #57 MVP-04 · Corpus, golden sets and one-command eval (12 h) | 12 h | Generate the ~50 contracts from the fact spec, build the golden sets and eval runner, record the retrieval baseline. |
-| 13 | 24 May 2027 – 6 Jun 2027 | #55 MVP-03 · Chunk and retrieval inspectors (10 h) | 10 h | Inspectors (virtualization). |
-| 14 | 7 Jun 2027 – 20 Jun 2027 | #56 MVP-03 · Re-index and compare settings (8 h)<br>#58 MVP-04 · Regression comparison (4 h) | 12 h | Re-indexing and regression comparison. **M2 reached.** |
-| 15 | 21 Jun 2027 – 4 Jul 2027 | #60 MVP-05 · Streamed cited answers (14 h) | 14 h | LLM access layer (OpenRouter), streamed cited answers. |
-| 16 | 5 Jul 2027 – 18 Jul 2027 | #64 MVP-06 · Citation opens highlighted passage (12 h) | 12 h | Citation component and source panel. |
-| 17 | 19 Jul 2027 – 1 Aug 2027 | #61 MVP-05 · Insufficient-evidence answers (5 h)<br>#62 MVP-05 · Sources considered (4 h)<br>#66 MVP-06 · Open original document (3 h) | 12 h | Not found, sources considered, open original. |
-| 18 | 2 Aug 2027 – 15 Aug 2027 | #63 MVP-05 · Model call log, cost, global budget cap (8 h)<br>#65 MVP-06 · Citation hover preview (4 h) | 12 h | Call log, cost, global budget cap, hover preview. |
-| 19 | 16 Aug 2027 – 29 Aug 2027 | #59 MVP-04 · Judge calibration (6 h) | 6 h | Light iteration: judge calibration plus **Checkpoint A (retrieval quality gate)**. **M3 reached.** |
-| 20 | 30 Aug 2027 – 12 Sep 2027 | #67 MVP-07 · Objective submission and plan generation (12 h) | 12 h | Run lifecycle and domain-agnostic planner. |
-| 21 | 13 Sep 2027 – 26 Sep 2027 | #68 MVP-07 · User-specified attributes (6 h)<br>#69 MVP-07 · Plan and cost estimate shown (6 h) | 12 h | Attribute input UX, plan and estimate. **M4 reached** (run list follows in iteration 25). |
-| 22 | 27 Sep 2027 – 10 Oct 2027 | #71 MVP-08 · Execution engine core (every document x attribute) (14 h) | 14 h | Execution engine core. Full iteration, no buffer. |
-| 23 | 11 Oct 2027 – 24 Oct 2027 | #76 MVP-09 · Live run view (stream, grid, plan) (14 h) | 14 h | Live run view against the event simulator. Full iteration, no buffer. |
-| 24 | 25 Oct 2027 – 7 Nov 2027 | #74 MVP-08 · Not-found handling, evidence validation, normalization (10 h) | 10 h | Not found, evidence validation, value normalization. |
-| 25 | 8 Nov 2027 – 21 Nov 2027 | #75 MVP-08 · Task inspection and raw findings view (8 h)<br>#70 MVP-07 · Research run list (4 h) | 12 h | Task inspection, raw findings view, run list. |
-| 26 | 22 Nov 2027 – 5 Dec 2027 | #72 MVP-08 · Stop a run, keep findings (6 h)<br>#73 MVP-08 · Mark plan item unnecessary (5 h) | 11 h | Stop and skip (backend). |
-| 27 | 6 Dec 2027 – 19 Dec 2027 | #77 MVP-09 · Reconnect and resume (8 h)<br>#78 MVP-09 · Failures visible live (4 h) | 12 h | Reconnect/resume, failures visible. |
-| 28 | 20 Dec 2027 – 2 Jan 2028 | #79 MVP-09 · Stop/skip controls in live view (5 h) | 5 h | Light iteration: stop/skip UI plus **Checkpoint B (concurrency gate)**. **M5 reached.** |
-| 29 | 3 Jan 2028 – 16 Jan 2028 | #80 MVP-10 · Report with comparison and outliers (14 h) | 14 h | Synthesis and report. Full iteration, no buffer. |
-| 30 | 17 Jan 2028 – 30 Jan 2028 | #82 MVP-10 · Sortable comparison matrix (8 h)<br>#83 MVP-10 · Reopen past reports (4 h) | 12 h | Comparison matrix and reopening reports. |
-| 31 | 31 Jan 2028 – 13 Feb 2028 | #84 MVP-11 · Claim verification and badges (10 h) | 10 h | Verification stage and badges. |
-| 32 | 14 Feb 2028 – 27 Feb 2028 | #81 MVP-10 · Gaps and not-stated attributes (6 h)<br>#85 MVP-11 · Unsupported claims marked and filtered (5 h) | 11 h | Gaps section, unsupported-claim filter. |
-| 33 | 28 Feb 2028 – 12 Mar 2028 | #86 MVP-11 · Verifier evaluation (6 h) | 6 h | Light iteration: verifier evaluation plus **Checkpoint C**. **M6 reached.** |
-| 34 | 13 Mar 2028 – 26 Mar 2028 | #87 MVP-12 · End-to-end acceptance, error and security audit (14 h) | 14 h | Acceptance, error and security audit. Full iteration, no buffer. |
-| 35 | 27 Mar 2028 – 9 Apr 2028 | #88 MVP-12 · MVP evaluation, baseline comparison, cost report (12 h) | 12 h | Evaluation report, baseline comparison, cost report, retrospective. **M7 / MVP complete.** |
+| #50 Multi-file upload with progress | MVP-02 | 12 h | 14–15 | 8 Mar 2027 – 21 Mar 2027 |
+| #51 Background processing and statuses | MVP-02 | 14 h | 16–18 | 22 Mar 2027 – 11 Apr 2027 |
+| #52 Extracted text viewer (PDF/DOCX locations) | MVP-02 | 12 h | 18–20 | 5 Apr 2027 – 25 Apr 2027 |
+| #53 Retry/delete failed documents | MVP-02 | 5 h | 20–21 | 19 Apr 2027 – 2 May 2027 |
+| #54 Chunking, embeddings and KB search | MVP-03 | 14 h | 21–23 | 26 Apr 2027 – 16 May 2027 |
+| #57 Corpus, golden sets and one-command eval | MVP-04 | 12 h | 23–25 | 10 May 2027 – 30 May 2027 |
+| #55 Chunk and retrieval inspectors | MVP-03 | 10 h | 25–27 | 24 May 2027 – 13 Jun 2027 |
+| #56 Re-index and compare settings | MVP-03 | 8 h | 27–28 | 7 Jun 2027 – 20 Jun 2027 |
+| #58 Regression comparison | MVP-04 | 4 h | 28–29 | 14 Jun 2027 – 27 Jun 2027 |
+| #60 Streamed cited answers | MVP-05 | 14 h | 29–31 | 21 Jun 2027 – 11 Jul 2027 |
+| #64 Citation opens highlighted passage | MVP-06 | 12 h | 31–33 | 5 Jul 2027 – 25 Jul 2027 |
+| #61 Insufficient-evidence answers | MVP-05 | 5 h | 33–34 | 19 Jul 2027 – 1 Aug 2027 |
+| #62 Sources considered | MVP-05 | 4 h | 34–34 | 26 Jul 2027 – 1 Aug 2027 |
+| #63 Model call log, cost, global budget cap | MVP-05 | 8 h | 35–36 | 2 Aug 2027 – 15 Aug 2027 |
+| #66 Open original document | MVP-06 | 3 h | 35–35 | 2 Aug 2027 – 8 Aug 2027 |
+| #65 Citation hover preview | MVP-06 | 4 h | 36–37 | 9 Aug 2027 – 22 Aug 2027 |
+| #59 Judge calibration | MVP-04 | 6 h | 37–38 | 16 Aug 2027 – 29 Aug 2027 |
+| #67 Objective submission and plan generation | MVP-07 | 12 h | 39–41 | 30 Aug 2027 – 19 Sep 2027 |
+| #68 User-specified attributes | MVP-07 | 6 h | 41–42 | 13 Sep 2027 – 26 Sep 2027 |
+| #69 Plan and cost estimate shown | MVP-07 | 6 h | 42–43 | 20 Sep 2027 – 3 Oct 2027 |
+| #71 Execution engine core (every document x attribute) | MVP-08 | 14 h | 43–45 | 27 Sep 2027 – 17 Oct 2027 |
+| #76 Live run view (stream, grid, plan) | MVP-09 | 14 h | 45–48 | 11 Oct 2027 – 7 Nov 2027 |
+| #74 Not-found handling, evidence validation, normalization | MVP-08 | 10 h | 48–49 | 1 Nov 2027 – 14 Nov 2027 |
+| #75 Task inspection and raw findings view | MVP-08 | 8 h | 49–51 | 8 Nov 2027 – 28 Nov 2027 |
+| #70 Research run list | MVP-07 | 4 h | 51–51 | 22 Nov 2027 – 28 Nov 2027 |
+| #72 Stop a run, keep findings | MVP-08 | 6 h | 51–52 | 22 Nov 2027 – 5 Dec 2027 |
+| #73 Mark plan item unnecessary | MVP-08 | 5 h | 52–53 | 29 Nov 2027 – 12 Dec 2027 |
+| #77 Reconnect and resume | MVP-09 | 8 h | 53–54 | 6 Dec 2027 – 19 Dec 2027 |
+| #78 Failures visible live | MVP-09 | 4 h | 55–55 | 20 Dec 2027 – 26 Dec 2027 |
+| #79 Stop/skip controls in live view | MVP-09 | 5 h | 55–56 | 20 Dec 2027 – 2 Jan 2028 |
+| #80 Report with comparison and outliers | MVP-10 | 14 h | 57–59 | 3 Jan 2028 – 23 Jan 2028 |
+| #82 Sortable comparison matrix | MVP-10 | 8 h | 59–61 | 17 Jan 2028 – 6 Feb 2028 |
+| #83 Reopen past reports | MVP-10 | 4 h | 61–61 | 31 Jan 2028 – 6 Feb 2028 |
+| #84 Claim verification and badges | MVP-11 | 10 h | 61–63 | 31 Jan 2028 – 20 Feb 2028 |
+| #81 Gaps and not-stated attributes | MVP-10 | 6 h | 63–64 | 14 Feb 2028 – 27 Feb 2028 |
+| #85 Unsupported claims marked and filtered | MVP-11 | 5 h | 64–65 | 21 Feb 2028 – 5 Mar 2028 |
+| #86 Verifier evaluation | MVP-11 | 6 h | 65–66 | 28 Feb 2028 – 12 Mar 2028 |
+| #87 End-to-end acceptance, error and security audit | MVP-12 | 14 h | 67–69 | 13 Mar 2028 – 2 Apr 2028 |
+| #88 MVP evaluation, baseline comparison, cost report | MVP-12 | 12 h | 69–71 | 27 Mar 2028 – 16 Apr 2028 |
 
-## Epic spans
+Checkpoints A (retrieval quality gate), B (concurrency gate) and C (verification value) each get one buffer week in the forecast.
 
-| Epic | Iterations | Dates | Estimate |
-|---|---|---|---|
-| MVP-00 | 1–3 | 7 Dec 2026 – 17 Jan 2027 | 33 h |
-| MVP-01 | 4–6 | 18 Jan 2027 – 28 Feb 2027 | 34 h |
-| MVP-02 | 7–10 | 1 Mar 2027 – 25 Apr 2027 | 43 h |
-| MVP-03 | 11–14 | 26 Apr 2027 – 20 Jun 2027 | 32 h |
-| MVP-04 | 12–19 | 10 May 2027 – 29 Aug 2027 | 22 h |
-| MVP-05 | 15–18 | 21 Jun 2027 – 15 Aug 2027 | 31 h |
-| MVP-06 | 16–18 | 5 Jul 2027 – 15 Aug 2027 | 19 h |
-| MVP-07 | 20–25 | 30 Aug 2027 – 21 Nov 2027 | 28 h |
-| MVP-08 | 22–26 | 27 Sep 2027 – 5 Dec 2027 | 43 h |
-| MVP-09 | 23–28 | 11 Oct 2027 – 2 Jan 2028 | 31 h |
-| MVP-10 | 29–32 | 3 Jan 2028 – 27 Feb 2028 | 32 h |
-| MVP-11 | 31–33 | 31 Jan 2028 – 12 Mar 2028 | 21 h |
-| MVP-12 | 34–35 | 13 Mar 2028 – 9 Apr 2028 | 26 h |
+## Epic forecast
 
-## Milestone forecast
+| Epic | Weeks | Dates |
+|---|---|---|
+| MVP-00 | 1–7 | 7 Dec 2026 – 24 Jan 2027 |
+| MVP-01 | 5–13 | 4 Jan 2027 – 7 Mar 2027 |
+| MVP-02 | 14–21 | 8 Mar 2027 – 2 May 2027 |
+| MVP-03 | 21–28 | 26 Apr 2027 – 20 Jun 2027 |
+| MVP-04 | 23–38 | 10 May 2027 – 29 Aug 2027 |
+| MVP-05 | 29–36 | 21 Jun 2027 – 15 Aug 2027 |
+| MVP-06 | 31–37 | 5 Jul 2027 – 22 Aug 2027 |
+| MVP-07 | 39–51 | 30 Aug 2027 – 28 Nov 2027 |
+| MVP-08 | 43–53 | 27 Sep 2027 – 12 Dec 2027 |
+| MVP-09 | 45–56 | 11 Oct 2027 – 2 Jan 2028 |
+| MVP-10 | 57–64 | 3 Jan 2028 – 27 Feb 2028 |
+| MVP-11 | 61–66 | 31 Jan 2028 – 12 Mar 2028 |
+| MVP-12 | 67–71 | 13 Mar 2028 – 16 Apr 2028 |
 
-| Milestone | Reached at end of iteration |
+## How to use the board
+
+| Filter | Shows |
 |---|---|
-| M0 Walking skeleton | 3 |
-| M1 Documents in | 10 |
-| M2 Searchable knowledge | 14 |
-| M3 Cited answers (RAG baseline) | 19 |
-| M4 Research planning | 21 (run list in 25) |
-| M5 Live research execution | 28 |
-| M6 Research report | 33 |
-| M7 MVP complete | 35 |
+| `iteration:@current` | This week's work items (from 7 Dec 2026) |
+| `iteration:@current track:Backend` | Developer 1's work this week |
+| `iteration:@current track:Frontend` | Developer 2's work this week |
+| `iteration:@next` | Next week's plan |
+| `label:work-item no:iteration` | Work items not yet scheduled |
+| `label:user-story no:iteration` | Stories waiting to be broken down (forecast only) |
 
-## How to keep this plan honest
+## Rules
 
-1. **Track actual hours.** At the end of each iteration, compare them with the estimates.
-2. **Recalibrate after iteration 3.** If actual velocity differs by more than ~25%, re-pack the remaining iterations. Don't squeeze the same stories into less time.
-3. **Unfinished stories move to the next iteration**, and the lowest-priority planned story there moves out. The planned load never goes above 12 h.
-4. **Re-estimate an epic when you pick it up.** Detailed design per epic will sharpen the rough numbers, especially for MVP-08 (the highest uncertainty).
-5. Post-MVP issues stay out of iterations until MVP-12 is done.
+1. **Weekly:** each developer keeps their planned work at 3 h or less. Unfinished items move to the next week, and something lower-priority moves out.
+2. **When starting an epic:** design it first (ADRs), then break its stories into work items of at most 3 h per developer, set Track, Estimate and Iteration, and add weekly iterations in the Project settings as needed.
+3. **Every week has work for both tracks.** If one track is blocked, pull the next item of that track forward, or do shared work (evaluation data, reviews, ADRs).
+4. Post-MVP issues stay out of iterations until MVP-12 is done.

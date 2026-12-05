@@ -122,12 +122,12 @@ Most risk sits on MVP-08 (Extra Large). Its internal slicing is described in the
 | Milestone | Epics | What you can demonstrate |
 |---|---|---|
 | **M0: Walking skeleton** | MVP-00 | A fresh clone runs with one command. The **Azure URL** shows backend and database health. Merging to main deploys automatically. CI blocks a broken PR. |
-| **M1: Documents in** | MVP-01, MVP-02 | Sign up with an invite (an uninvited sign-up is refused), create a knowledge base, drag in a mix of PDF and DOCX files, watch statuses change live, read the extracted text by page or section. A scanned PDF fails with "no extractable text". Another user can't see any of it. All on Azure. |
+| **M1: Documents in** | MVP-01, MVP-02 | Sign up with an allowlisted email (any other email is refused), create a knowledge base, drag in a mix of PDF and DOCX files, watch statuses change live, read the extracted text by page or section. A scanned PDF fails with "no extractable text". Another user can't see any of it. All on Azure. |
 | **M2: Searchable knowledge** | MVP-03, MVP-04 (retrieval suite) | Type "late payment penalties" into the retrieval inspector and see ranked passages with scores, documents and pages. Scroll a 2,000-chunk document smoothly. Run `eval retrieval` and get recall@k and MRR for the baseline. |
 | **M3: Cited answers (RAG baseline)** | MVP-05, MVP-06 | Ask "What are the payment terms in the Acme agreement?", watch the answer stream in, click a citation, and see the highlighted clause. Ask about something absent and get an explicit "not found". Show the per-question cost from the call log. Show the baseline Q&A evaluation results. |
-| **M4: Research planning** | MVP-07 | Submit a comparison objective, naming two attributes explicitly. Receive a plan with dynamic attributes, value types and assumptions, plus the estimate ("312 tasks, ~$X"). Do the same on the non-contract corpus. The run starts automatically and appears in the run list. |
+| **M4: Research planning** | MVP-07 | Submit a comparison objective, naming two attributes explicitly. Receive a plan with dynamic attributes, value types and assumptions, plus the estimate ("312 tasks, ~$X"). The run starts automatically and appears in the run list. |
 | **M5: Live research execution** | MVP-08, MVP-09 | The plan executes automatically. The documents × attributes grid fills in live. Mark one attribute unnecessary and watch its cells stop. Refresh mid-run and the state is intact. Kill the network and it reconnects. Stop the run and keep the partial findings. Click a cell and see the extracted value with its highlighted evidence. |
-| **M6: Research report** | MVP-10, MVP-11 | The full report: executive summary, comparison matrix (sort by any attribute, click a cell), notable differences and outliers, explicit gaps (including skipped items), verification badges with "41 of 44 claims supported", and a filter for unsupported claims. It works for contracts and for the non-contract corpus. Reopen it later from history. |
+| **M6: Research report** | MVP-10, MVP-11 | The full report: executive summary, comparison matrix (sort by any attribute, click a cell), notable differences and outliers, explicit gaps (including skipped items), verification badges with "41 of 44 claims supported", and a filter for unsupported claims. Reopen it later from history. |
 | **M7: MVP complete** | MVP-12 | The acceptance journey end to end on Azure, the MVP evaluation report, the cost report, and the **RAG baseline vs research pipeline comparison table**. |
 
 **The M3 demo is the first genuinely useful product.** Many RAG projects stop here. Everything after M3 is what makes Research Lab different.
@@ -177,7 +177,7 @@ These are ordered from **least to most damaging** to the MVP's value. Apply them
 | 7 | Live progress **without resume-from-last-event**: on reconnect, reload the snapshot | Medium | Less robust, but still correct if the snapshot is right |
 | 8 | Attribute UX limited to **free text in the objective** (no explicit attribute input) | Small–medium (Dev 2) | Less precise user control over what's compared |
 | 9 | Infrastructure as code replaced by a **documented manual Azure setup** | Medium | Environment harder to recreate. Less infrastructure learning. |
-| 10 | Reduce the evaluation corpus to **~20 contracts** plus a minimal non-contract set | Reduces labeling and model cost | Noisier metrics |
+| 10 | Reduce the evaluation corpus to **~20 contracts** | Reduces labeling and model cost | Noisier metrics |
 
 **No longer available as reductions (decided):** dropping real accounts, dropping DOCX, dropping Azure hosting, and dropping the domain-agnostic design.
 
@@ -197,7 +197,7 @@ These are ordered from **least to most damaging** to the MVP's value. Apply them
 
 ## 7. MVP success criteria
 
-Targets marked *(proposed)* are starting points. Set them firmly **after the first baseline measurement**, and record any change in the evaluation log. Measure on the **synthetic contract corpus** (~50 documents) unless stated otherwise. Every research metric is also reported for the **non-contract corpus**, to check domain independence. Run live-model metrics **at least 3 times** and report the mean and spread.
+Targets marked *(proposed)* are starting points. Set them firmly **after the first baseline measurement**, and record any change in the evaluation log. Measure on the **synthetic contract corpus** (~50 documents) unless stated otherwise. Run live-model metrics **at least 3 times** and report the mean and spread.
 
 ### 7.1 Research accuracy
 
@@ -281,7 +281,8 @@ Targets marked *(proposed)* are starting points. Set them firmly **after the fir
 | Cost per reference research run | Live run of a golden objective on the ~50-document contract corpus, from the call log | ≤ $1 *(proposed)* |
 | Cost per Q&A question | Average over the golden Q&A set | Recorded. Low enough that casual use doesn't threaten the budget. |
 | Cost accuracy | Recorded cost vs OpenRouter's reported usage over a month | Within 5% *(proposed)* |
-| Cap enforcement | Requests over the per-user or global cap never reach the provider | 100% |
+| Azure spend | Monthly Azure cost | ≤ $50 |
+| Cap enforcement | Requests over the global monthly cap never reach the provider | 100% |
 | Monthly spend | Total model spend during the MVP-12 evaluation month, including evaluation runs | Within budget, or the gap documented |
 
 ### 7.9 Automated testing

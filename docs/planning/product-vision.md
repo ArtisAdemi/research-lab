@@ -57,7 +57,7 @@ Research Lab is **domain-agnostic**. It is not a contract-analysis tool and must
 - Nothing in the data model, prompts or UI may hard-code a document domain or a fixed attribute list.
 - *How* users express or adjust attributes (free text in the objective, an explicit attribute list, or both) is **deliberately left open**. It will be designed in MVP-07.
 
-**Contracts are the primary evaluation corpus, not the product's domain.** They're used because comparable attributes and planted facts make an objective answer key possible. To keep the system from quietly specializing, the evaluation suite also includes at least one **non-contract corpus** (see MVP-04).
+**Contracts are the primary evaluation corpus, not the product's domain.** They're used because comparable attributes and planted facts make an objective answer key possible. To keep the system from quietly specializing, design and code reviews check that no domain vocabulary or attribute list is hard-coded. A non-contract evaluation corpus isn't needed now, but it can be added later as an extra guard.
 
 ### Illustrative scenario (one of many)
 
@@ -173,8 +173,8 @@ The product sets **no limits** on the number of documents, pages or plan items. 
 
 | Safeguard | Purpose |
 |---|---|
-| Controlled sign-up (mechanism decided in an ADR, for example an allowlist or invite code) | Strangers can't consume the model budget |
-| Per-user and global model spending caps | Keep total spend within about $20 per month |
+| Controlled sign-up through an **email allowlist** | Strangers can't consume the model budget |
+| A global monthly model spending cap (about $20) | Keep total spend within budget. There are no per-user caps and no fixed split between development, evaluation and use. |
 | Per-run cost estimate and budget | Stop runaway runs |
 | Maximum upload file size | Protect the service and storage |
 | Rate limiting on authentication endpoints | Basic protection for a public service |
@@ -203,7 +203,7 @@ Evaluation and performance targets are measured at a **reference scale** of abou
 | 14 | Report | **Read-only, fixed structure.** No editing or export. | Report editing is a product of its own. |
 | 15 | Formats | **PDF, DOCX, TXT, Markdown.** No OCR or table-structure extraction. Scanned PDFs are detected and rejected with a reason. | DOCX is required. Extraction fidelity beyond text is a bottomless pit. |
 | 16 | Model access | **OpenRouter** for LLM calls (and for embeddings if it offers suitable models; otherwise a separate embedding provider). **pgvector** for vector storage. | Your decision. A single gateway makes it cheap to switch models. |
-| 17 | Cost | **Cost guardrails are in the MVP:** model call logging with token and cost accounting, a per-run estimate and budget, and per-user and global caps. | A budget of about $20 per month is easily blown by a single careless evaluation run. |
+| 17 | Cost | **Cost guardrails are in the MVP:** model call logging with token and cost accounting, a per-run estimate and budget, and a global monthly cap. | A budget of about $20 per month is easily blown by a single careless evaluation run. |
 
 ---
 
@@ -240,14 +240,24 @@ Evaluation and performance targets are measured at a **reference scale** of abou
 | 7 | Plan approval | Not required. Users can stop a run and mark plan items unnecessary. |
 | 8 | Inferred insights | Skipped for the MVP (FUT-26) |
 | 9 | Comparison attributes | Dynamic and domain-agnostic. Definition UX to be designed in MVP-07. |
-| 10 | Evaluation corpus | About 50 contracts generated with ChatGPT or Claude, plus at least one smaller non-contract corpus (recommended) |
+| 10 | Evaluation corpus | About 50 contracts generated with ChatGPT or Claude. A non-contract corpus isn't needed now. |
 | 11 | AI usage | ADR-0001 accepted, and summarized in `CLAUDE.md` |
 
-### Still open (settle during MVP-00 and MVP-01)
+### Resolved (2026-12-05, round 2)
 
-1. **Embeddings via OpenRouter.** Confirm OpenRouter offers suitable embedding models for this use. If it doesn't, choose a separate embedding provider. This affects MVP-03.
-2. **Azure budget.** Is the $20 for model usage only? What's the separate monthly budget for Azure resources (database, hosting, storage)? This drives the service-tier choices in MVP-00.
-3. **Sign-up control.** Invite codes, an email allowlist, or manual approval?
-4. **Spending caps.** How should the roughly $20 per month be split between evaluation runs, development and real use? What per-user cap applies?
-5. **Repository visibility.** The GitHub repository is public. Is that intended? Make sure no secrets, API keys or Azure identifiers are ever committed.
-6. **Non-contract evaluation corpus.** Which second document type should check domain independence (for example product spec sheets, policies or vendor proposals)?
+| # | Question | Decision |
+|---|---|---|
+| 12 | Embeddings via OpenRouter | Expected to be available. Verify early in MVP-03. If it isn't, choose a separate embedding provider. |
+| 13 | Azure budget | About **$50 per month** for Azure resources, separate from the roughly $20 per month for models |
+| 14 | Sign-up control | **Email allowlist** |
+| 15 | Spending caps | **No per-user caps and no fixed split.** One global model budget of about $20 per month. |
+| 16 | Repository visibility | **Public, intentionally.** Secrets must never be committed. |
+| 17 | Non-contract evaluation corpus | **Not needed now.** It may be added later. |
+
+### Still open
+
+None at the product level. Technical decisions are made per epic through ADRs.
+
+### Planning assumption
+
+Capacity is assumed to be **about 4 hours per developer per week**. See [iteration-plan.md](iteration-plan.md).

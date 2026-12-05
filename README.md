@@ -10,4 +10,5 @@ This is a learning-first side project. All implementation code is written by han
 - [MVP epics](docs/planning/mvp-epics.md), also tracked as GitHub issues labeled `epic` + `mvp`
 - [Post-MVP epics](docs/planning/post-mvp-epics.md)
 - [MVP roadmap & success criteria](docs/planning/mvp-roadmap.md)
+- [MVP iteration plan](docs/planning/iteration-plan.md), tracked on the [GitHub Project](https://github.com/users/ArtisAdemi/projects/10)
 - [Architecture decision records](docs/adr/)

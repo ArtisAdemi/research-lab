@@ -3,7 +3,9 @@
 > Status: **Agreed baseline, v2** · Created: 2026-12-05 · Updated: 2026-12-05 (product decisions round 1)
 > Related: [Product vision](product-vision.md) · [Post-MVP epics](post-mvp-epics.md) · [MVP roadmap & success criteria](mvp-roadmap.md) · [ADR-0001 AI usage policy](../adr/0001-ai-usage-policy.md)
 >
-> **v2 changes:** Azure hosting folded into MVP-00 · controlled sign-up and auth rate limiting in MVP-01 · DOCX in MVP-02 · OpenRouter and spending caps in MVP-05 · no plan approval gate, but users can stop a run and mark plan items unnecessary (MVP-07/08/09) · dynamic, domain-agnostic comparison attributes · no inferred recommendations in reports (MVP-10) · LLM-generated evaluation corpus plus a non-contract corpus (MVP-04) · product limits replaced by technical and cost safeguards.
+> **v2 changes:** Azure hosting folded into MVP-00 · controlled sign-up and auth rate limiting in MVP-01 · DOCX in MVP-02 · OpenRouter and spending caps in MVP-05 · no plan approval gate, but users can stop a run and mark plan items unnecessary (MVP-07/08/09) · dynamic, domain-agnostic comparison attributes · no inferred recommendations in reports (MVP-10) · LLM-generated evaluation corpus (MVP-04) · product limits replaced by technical and cost safeguards.
+>
+> **v3 changes (round 2 answers):** email allowlist for sign-up · one global model budget of about $20 per month, with no per-user caps · Azure budget of about $50 per month · non-contract evaluation corpus is optional and not planned now.
 >
 > This file contains **MVP epics only**. Future capabilities live in [post-mvp-epics.md](post-mvp-epics.md) and must not leak into MVP scope.
 
@@ -116,7 +118,7 @@ The thinnest possible slice through every layer, plus the engineering rails: rep
   - application logs viewable in Azure
 - **Continuous delivery:** merging to the main branch deploys automatically to the Azure environment, after CI passes and database migrations run.
 - A documented way to recreate the environment, through infrastructure as code or a written runbook (an ADR).
-- Cost awareness: Azure resources are sized for a hobby budget, with budget alerts configured.
+- Cost awareness: Azure resources are sized to fit about **$50 per month**, with budget alerts configured.
 
 **Out of scope**
 Several environments (staging and production) · high availability · autoscaling · custom domains (optional) · container orchestration platforms such as Kubernetes · authentication · any product feature · a design system beyond basic layout and tokens · an observability stack beyond platform logs · performance tooling.
@@ -133,7 +135,7 @@ Several environments (staging and production) · high availability · autoscalin
 - Merging a visible change (for example a version string) to main makes it appear in the Azure environment with no manual steps, and a failing CI run blocks the deployment.
 - A migration added in a PR is applied to the Azure database as part of deployment.
 - No secret, connection string or API key appears in the repository or its history. A secret-scanning check runs in CI.
-- An Azure budget alert is configured.
+- An Azure budget alert is configured at or below $50 per month.
 - With the database stopped, the page shows the database as unavailable on the next refresh. Neither the backend nor the frontend crashes.
 - A PR containing a lint error, a type error or a failing test fails CI. This is shown with a deliberately broken PR.
 - The backend integration test suite runs against a real PostgreSQL instance in CI (no database mocks).
@@ -194,7 +196,7 @@ Minimal identity plus knowledge base CRUD. Ownership is enforced in the backend'
 
 **In scope**
 - Sign up, sign in and sign out with email and password.
-- **Controlled sign-up.** Only permitted people can create an account, because the hosted service spends a fixed model budget. The mechanism (invite code, email allowlist or manual approval) is an ADR.
+- **Controlled sign-up.** Only permitted people can create an account, because the hosted service spends a fixed model budget. The mechanism is an **email allowlist**. How the list is managed (configuration vs a database table) is decided in this epic.
 - **Rate limiting on authentication endpoints**, as basic protection for a public service.
 - Session handling across server rendering and client navigation, with protected routes and pages.
 - Create, list, rename, describe and delete knowledge bases.
@@ -205,7 +207,7 @@ Minimal identity plus knowledge base CRUD. Ownership is enforced in the backend'
 - A consistent API error format and how the frontend displays it.
 
 **Out of scope**
-OAuth/SSO · password reset · email verification · MFA · teams, workspaces, sharing · roles and permissions · admin UI (allowlists or invite codes may be managed by configuration or script) · general API rate limiting · account deletion · profile settings.
+OAuth/SSO · password reset · email verification · MFA · teams, workspaces, sharing · roles and permissions · admin UI (the allowlist is managed by configuration or script) · general API rate limiting · account deletion · profile settings.
 
 **High-level user stories**
 - As a user, I can create an account and sign in, so my knowledge bases are private.
@@ -442,10 +444,10 @@ Build the reference corpora and golden datasets, and a command-line evaluation r
   2. An LLM writes each contract from its specification.
   3. A spot-check, plus an automated check where possible, confirms each generated document actually contains (or omits) the specified facts.
   4. The fact specification **is** the answer key.
-- **Secondary non-contract corpus:** a smaller synthetic set of a different document type (for example 10–15 product spec sheets or policies), generated the same way. It verifies the system is **domain-agnostic** and hasn't quietly specialized on contracts.
+- *(Optional, not planned now)* **Secondary non-contract corpus:** a smaller synthetic set of a different document type, generated the same way, as an extra guard against specializing on contracts. Add it later if domain bias is suspected.
 - **Golden retrieval set:** questions → relevant source spans (~30–50 items).
 - **Golden Q&A set:** questions → expected answer facts and supporting spans. At least 20% are **unanswerable** from the corpus.
-- **Golden research set:** 3–5 research objectives on the contract corpus and 1–2 on the non-contract corpus → expected value per document and attribute, including expected "not found" cells.
+- **Golden research set:** 3–5 research objectives on the contract corpus → expected value per document and attribute, including expected "not found" cells.
 - **Labeled verification set** (for MVP-11): claim/evidence pairs labeled supported, partially supported or unsupported.
 - **Evaluation runner:** runs a suite against a configuration and outputs aggregate metrics plus per-item results. Results are stored with a timestamp, commit, chunking and model configuration, and prompt versions.
 - **Metrics,** implemented by hand: recall@k, MRR, citation validity, answer correctness, research coverage, comparison cell accuracy, insufficient-evidence accuracy, verifier precision and recall, cost and latency per item.
@@ -468,7 +470,6 @@ An evaluation dashboard UI (post-MVP) · online evaluation from user feedback ·
 - The comparison command shows metric deltas and lists the items whose outcome changed between two stored runs.
 - Golden datasets are versioned in the repository, and every item's source spans use the MVP-03 span format.
 - Both developers wrote and reviewed the fact specification. Every generated document has been checked against its specification, and the check is recorded.
-- The non-contract corpus exists with its own fact specification and at least one golden research objective.
 - A live run shows its estimated cost before starting and records the actual cost afterwards.
 - Judge agreement with human grading has been measured on ≥ 30 items and recorded.
 - Live-mode results include cost and latency per item and in aggregate.
@@ -540,7 +541,7 @@ Classic single-turn retrieve-then-generate. The epic introduces the LLM access l
   - retries with backoff, and timeouts
   - versioned prompt templates
   - a **call log** recording purpose, prompt version, model, tokens, latency, cost and outcome for every model call
-- **Spending caps:** a **per-user** cap and a **global** monthly cap (sized to the roughly $20 budget) are enforced before each model call. When a cap is reached, the user gets a clear, non-technical message.
+- **Global spending cap:** one monthly model budget (about $20) is enforced before each model call. There are no per-user caps. When the budget is exhausted, users get a clear, non-technical message.
 
 **Out of scope**
 Multi-turn chat · conversation memory · follow-up questions · query rewriting · hybrid retrieval · reranking · answer feedback · providers other than OpenRouter · user-selectable models · Q&A history shown to users · billing and payments.
@@ -697,7 +698,7 @@ This epic makes the **research run** a first-class entity with a lifecycle. The 
 - The plan lists any **assumptions** the planner made about an ambiguous objective.
 - Plan validation: schema, removal of duplicates and near-duplicates.
 - **Execution starts automatically** once the plan validates.
-- An **execution estimate** shown with the plan: number of tasks and an estimated cost range. If the estimate exceeds the user's remaining spending cap, the run doesn't start and the user is told why.
+- An **execution estimate** shown with the plan: number of tasks and an estimated cost range. If the estimate exceeds the remaining monthly budget, the run doesn't start and the user is told why.
 - A list of research runs per knowledge base showing status and date. This is the foundation of research history.
 - Guard: a run can't start in a knowledge base without ready documents.
 
@@ -711,15 +712,15 @@ Approving or editing a plan before execution (FUT-10) · clarifying-question dia
 - As a user, I can see the past research runs for a knowledge base and their status.
 
 **Acceptance criteria**
-- For each golden research objective, on **both** the contract corpus and the non-contract corpus, submission produces a schema-valid plan where every item has a type, and every attribute has a value type and an expected format.
+- For each golden research objective, submission produces a schema-valid plan where every item has a type, and every attribute has a value type and an expected format.
 - Attributes the user explicitly requested appear in the plan in 100% of test cases.
 - A plan that fails validation is never shown or executed. The system retries and then reports an error.
 - Once the plan validates, the run moves to "running" without further user action, and the plan shown is exactly what execution receives (tested).
 - The estimate shows a task count that matches the agreed formula, for example (ready documents × attributes) + synthesis questions (tested).
-- If the estimated cost exceeds the user's remaining cap, the run doesn't start and a clear message is shown.
+- If the estimated cost exceeds the remaining monthly budget, the run doesn't start and a clear message is shown.
 - The run list shows all runs for the knowledge base, newest first, with their status.
 - An empty objective is rejected with a validation message. Starting a run in a knowledge base with no ready documents is refused with a clear message.
-- Prompts, code and UI contain no domain-specific vocabulary or attribute lists (reviewed). The non-contract corpus produces a sensible plan.
+- Prompts, code and UI contain no domain-specific vocabulary or attribute lists (checked in review). A plan for a non-contract objective, written by hand as a smoke test, looks sensible.
 - Generated plans for the golden research objectives are scored for **coverage of expected attributes**, and the scores are recorded.
 
 **Backend engineering responsibilities**
@@ -744,7 +745,7 @@ Medium.
 **Potential engineering risks**
 - Plans that are generic or overlapping.
 - The number of attributes directly multiplies cost.
-- **Hidden domain bias.** Prompts and examples tuned on contracts can quietly break other document types. The non-contract corpus guards against this.
+- **Hidden domain bias.** Prompts and examples tuned on contracts can quietly break other document types. A domain-neutrality check in every review, plus a hand-written non-contract smoke test, guard against this.
 - Inferred value types may be wrong, which hurts normalization later.
 - Without an approval gate, a bad plan wastes money unless users notice and stop it. Showing the estimate clearly and making stop and skip easy is part of this epic.
 
@@ -752,7 +753,7 @@ Medium.
 Plan contract · attribute value-type set · how users specify attributes · run lifecycle · estimate approach.
 
 **Definition of done**
-Common DoD, plus: the plan contract is captured in an ADR, and the planner has been demonstrated on both evaluation corpora.
+Common DoD, plus: the plan contract is captured in an ADR, and the planner has been demonstrated on the evaluation corpus and on a hand-written non-contract smoke test.
 
 ---
 
@@ -788,7 +789,7 @@ A **deterministic orchestrator** in which control flow is code and there are no 
 - **Persisted run events** for every significant transition, with strictly increasing sequence numbers per run, written consistently with the state changes they describe.
 - **Stopping a run.** No new tasks start, tasks in flight finish or abort within a bounded time, the run ends "stopped", and completed findings are kept and can still be reported on.
 - **Marking a plan item unnecessary.** Its pending tasks are skipped, and tasks in flight finish but their results are excluded. The item is recorded as "skipped by user", so the report can say so. Marking can't be undone in the MVP.
-- A **cost budget** per run, plus the per-user and global caps from MVP-05. Exceeding either stops the run with a clear reason.
+- A **cost budget** per run, plus the global monthly cap from MVP-05. Exceeding either stops the run with a clear reason.
 - **Crash safety.** After a worker restart, a run that was in progress is marked failed with a reason. It never stays "running" forever. Resuming is post-MVP.
 - **Bounded concurrency** with a configurable limit, introduced only after the sequential baseline has been measured.
 - A findings API and a **raw findings view** (attributes × documents) for users and for debugging.
@@ -805,7 +806,7 @@ Agent loops · dynamic re-planning · adding plan items during a run · undoing 
 - As a developer, I can inspect each task's inputs, retrieved chunks, model calls and output.
 
 **Acceptance criteria**
-- For the reference objective on the synthetic contract corpus, the run creates exactly the expected number of tasks, and every task ends in a terminal state. The same holds for the non-contract corpus objective.
+- For the reference objective on the synthetic contract corpus, the run creates exactly the expected number of tasks, and every task ends in a terminal state.
 - Every "found" finding has at least one evidence item whose quote exists in the referenced chunk. This holds for 100% of findings and is validated automatically.
 - Planted absent facts in the synthetic corpora produce "not found" findings at a rate that is measured and recorded (target in the success criteria).
 - An injected transient model error (stubbed) triggers a retry and the task eventually succeeds. An injected permanent error marks that task failed, and the run still completes with the failed task recorded as a gap.
@@ -849,7 +850,7 @@ Extra Large.
 Task granularity · orchestration model and pipeline stages · event persistence and ordering · concurrency and rate-limit strategy · retry and failure policy · budget policy · normalization by value type · stop and skip semantics · fairness between users' runs.
 
 **Definition of done**
-Common DoD, plus: fault-injection tests (transient error, permanent error, crash, stop, skip, budget) run in CI with stubbed models, and reference runs on both corpora have been executed live with results recorded in the evaluation log.
+Common DoD, plus: fault-injection tests (transient error, permanent error, crash, stop, skip, budget) run in CI with stubbed models, and the reference run has been executed live with results recorded in the evaluation log.
 
 ---
 
@@ -997,7 +998,7 @@ Recommendations, opportunities and other inferred insights (FUT-26) · editing t
 - Every failed task and every item skipped by the user appears in the gaps section, with its document and attribute.
 - A stopped run produces a report from the findings completed before it stopped, clearly labeled as partial.
 - The report contains no uncited statement and no recommendation or opportunity statements (checked on the golden objectives).
-- The report structure and wording work for the non-contract corpus objective without domain-specific sections.
+- The report template contains no domain-specific sections or wording (checked in review).
 - After signing out and back in, a completed run's report is reachable from the run list and renders identically.
 - A report for 50 documents × 10 attributes with ≥ 300 citations renders within 2 seconds *(proposed)*, and sorting the matrix responds within 100 ms *(proposed)* (profiled).
 
@@ -1135,7 +1136,7 @@ It adds no new features.
 - A **full evaluation suite run** (retrieval, Q&A, research, verification) in live mode with repetitions, written up as an **MVP evaluation report**.
 - A **baseline comparison** on the golden research objectives across several system configurations (see the [roadmap's evaluation approach](mvp-roadmap.md#8-evaluation-approach-baseline-vs-research-pipeline)).
 - An **error-handling audit:** every known failure mode (upload, processing, model errors, stream disconnects, stop and skip, run budget, spending caps, sign-up refusal) has a clear user-facing state, checked against a written checklist.
-- Verification of the safeguards: controlled sign-up, auth rate limiting, per-user and global spending caps, run budget, maximum file size.
+- Verification of the safeguards: the email allowlist, auth rate limiting, the global spending cap, run budget, maximum file size.
 - A **hosted security checklist**: HTTPS only, secure cookies, no secrets in the public repository or its history, ownership isolation on every endpoint, least-privilege access to Azure resources, budget alerts.
 - A **cost report**: actual model spend per run type and per month against the roughly $20 budget, and actual Azure spend.
 - A per-run usage and cost summary.
@@ -1155,9 +1156,9 @@ New features · post-MVP techniques · production-grade hardening (FUT-25) · se
 - The MVP evaluation report exists. Every success-criteria metric is measured, and each target is either met or explicitly waived with a rationale.
 - The baseline comparison table is published in the docs.
 - Every item on the error-handling checklist has been demonstrated.
-- Every safeguard is demonstrated on Azure. A user over their cap, an uninvited sign-up and an oversized file are each refused with a clear message.
+- Every safeguard is demonstrated on Azure. A request after the monthly budget is exhausted, a sign-up from an email not on the allowlist, and an oversized file are each refused with a clear message.
 - Every item on the hosted security checklist is verified.
-- The cost report shows the MVP can operate within the agreed monthly budgets, or documents the gap.
+- The cost report shows the MVP can operate within the agreed monthly budgets (about $20 for models and $50 for Azure), or documents the gap.
 - Both developers have completed the understanding review.
 
 **Backend engineering responsibilities**
